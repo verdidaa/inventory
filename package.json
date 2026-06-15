@@ -1,0 +1,75 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "inventory-system",
+    "productName": "Inventory System",
+    "version": "1.0.0",
+    "description": "Local Laravel and React inventory system.",
+    "private": true,
+    "type": "module",
+    "main": "desktop/main.cjs",
+    "scripts": {
+        "build": "vite build",
+        "desktop": "electron .",
+        "dev": "vite",
+        "installer:win": "npm run prepare:desktop-runtime && npm run build && electron-builder --win nsis",
+        "prepare:desktop-runtime": "powershell -ExecutionPolicy Bypass -File scripts/prepare-desktop-runtime.ps1"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "@vitejs/plugin-react": "^5.2.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "electron": "^42.3.3",
+        "electron-builder": "^26.15.2",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "lucide-react": "^1.17.0",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7"
+    },
+    "build": {
+        "appId": "com.local.inventory-system",
+        "productName": "Inventory System",
+        "asar": false,
+        "directories": {
+            "output": "release"
+        },
+        "files": [
+            ".env",
+            "app/**/*",
+            "artisan",
+            "bootstrap/**/*",
+            "config/**/*",
+            "database/**/*",
+            "desktop/main.cjs",
+            "package.json",
+            "public/**/*",
+            "resources/views/**/*",
+            "routes/**/*",
+            "storage/.gitignore",
+            "vendor/**/*"
+        ],
+        "extraResources": [
+            {
+                "from": "desktop/runtime/php",
+                "to": "php",
+                "filter": [
+                    "**/*"
+                ]
+            }
+        ],
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "Inventory System"
+        },
+        "win": {
+            "target": "nsis"
+        }
+    }
+}
